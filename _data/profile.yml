@@ -1,0 +1,71 @@
+# Landing page content (rendered by _layouts/landing.html at /).
+#
+# Everything on the landing page comes from this file, except:
+#   - social links and email  -> `social` in _config.yml
+#   - the "Writing" section   -> your latest 3 posts in _posts/
+#   - the footer tagline      -> `tagline` in _config.yml
+#
+# Any field or list left empty is simply not shown, and a section with no
+# content is dropped (along with its link in the top navigation).
+
+name: James Njange
+role: "TODO: e.g. Backend Engineer · Systems & Databases"
+location: Nairobi, Kenya
+headline: "TODO: one bold line about what I do"
+headline_emphasis: "TODO: short italic last line"
+intro: "TODO: 2–3 sentence intro."
+
+# Portrait shown in the hero. Leave empty to use `avatar` from _config.yml.
+# TODO: add an image (e.g. /assets/img/profile.webp) and put its path here.
+avatar: ""
+
+# Optional link to your CV (a PDF under /assets/ or an external URL).
+# The "View CV" button is hidden while this is empty.
+cv_url: ""
+
+currently: "TODO: current role @ company"
+
+# Section labels and headings. Edit freely; the numbers (01, 02, ...) are added
+# automatically, in order, for the sections that are shown.
+sections:
+  work:
+    label: Selected work
+    title: Things I've built
+  experience:
+    label: Experience
+    title: Where I've worked
+  writing:
+    label: Writing
+    title: Latest from the blog
+  about:
+    label: About
+    title: A bit more about me
+  contact:
+    label: Contact
+    title: Get in touch
+
+projects:
+  - title: "TODO Project"
+    url: ""      # live link, e.g. "https://example.com" (optional)
+    repo: ""     # e.g. "https://github.com/njange/project" (optional)
+    image: ""    # e.g. /assets/img/projects/project.png (optional)
+    image_alt: "" # describes the image; defaults to the project title
+    summary: "TODO one-paragraph description"
+    highlights: ["TODO point", "TODO point"]
+    stack: [Go, PostgreSQL, Docker]
+
+experience:
+  - dates: "2025 — Present"
+    company: "TODO Company"
+    role: "TODO Role"
+    summary: "TODO one sentence"
+    bullets: ["TODO", "TODO"]
+
+about:
+  bio: "TODO short bio" # Markdown is allowed; separate paragraphs with a blank line
+  tools: [Python, Go, PostgreSQL, Linux, Docker]
+  education: "TODO"
+  certifications: [] # optional, e.g. ["AWS Certified Developer — 2024"]
+
+contact:
+  blurb: "TODO: one line inviting people to reach out"

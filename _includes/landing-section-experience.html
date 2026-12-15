@@ -1,0 +1,39 @@
+{%- comment -%} 02 / Experience: vertical timeline from profile.experience. {%- endcomment -%}
+{%- if show_experience -%}
+<section id="experience" class="section section-alt section-experience" aria-labelledby="experience-title">
+  <div class="container">
+    {%- assign head_label = profile.sections.experience.label | default: 'Experience' -%}
+    {%- assign head_title = profile.sections.experience.title | default: 'Experience' -%}
+    {% include landing-section-head.html id="experience" num=num_experience label=head_label title=head_title %}
+
+    <ol class="timeline">
+      {%- for job in profile.experience %}
+        {%- assign job_dates = job.dates | strip -%}
+        {%- assign job_role = job.role | strip -%}
+        {%- assign job_summary = job.summary | strip %}
+      <li class="timeline-item">
+        <p class="timeline-dates">{{ job_dates }}</p>
+        <div class="timeline-body">
+          <div class="timeline-main">
+            <h3 class="timeline-company">{{ job.company }}</h3>
+            {%- if job_role != '' %}
+            <p class="timeline-role">{{ job_role }}</p>
+            {%- endif %}
+            {%- if job_summary != '' %}
+            <p class="timeline-summary">{{ job_summary }}</p>
+            {%- endif %}
+          </div>
+          {%- if job.bullets.size > 0 %}
+          <ul class="timeline-bullets">
+            {%- for item in job.bullets %}
+            <li>{{ item }}</li>
+            {%- endfor %}
+          </ul>
+          {%- endif %}
+        </div>
+      </li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>
+{%- endif -%}

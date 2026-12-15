@@ -1,0 +1,19 @@
+{%- comment -%} 05 / Contact: blurb plus email and social links from _config.yml. {%- endcomment -%}
+{%- if show_contact -%}
+<section id="contact" class="section section-contact" aria-labelledby="contact-title">
+  <div class="container">
+    {%- assign head_label = profile.sections.contact.label | default: 'Contact' -%}
+    {%- assign head_title = profile.sections.contact.title | default: 'Contact' -%}
+    {% include landing-section-head.html id="contact" num=num_contact label=head_label title=head_title %}
+
+    <div class="contact-grid">
+      {%- if contact_blurb != '' %}
+      <p class="contact-blurb">{{ contact_blurb }}</p>
+      {%- endif %}
+      <ul class="contact-links">
+        {%- include landing-social.html %}
+      </ul>
+    </div>
+  </div>
+</section>
+{%- endif -%}

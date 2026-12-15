@@ -1,0 +1,47 @@
+{%- comment -%}
+  <li> items for email and social links, built from _config.yml:
+  site.social.email, site.social.links, site.github.username, site.twitter.username.
+  Order: email, GitHub, LinkedIn, X, then any other links.
+{%- endcomment -%}
+{%- assign social_email = site.social.email | strip -%}
+{%- assign social_github = '' -%}
+{%- assign social_linkedin = '' -%}
+{%- assign social_x = '' -%}
+{%- assign social_others = '' | split: '' -%}
+{%- for link in site.social.links -%}
+  {%- if link contains 'github.com' -%}
+    {%- assign social_github = link -%}
+  {%- elsif link contains 'linkedin.com' -%}
+    {%- assign social_linkedin = link -%}
+  {%- elsif link contains '//x.com' or link contains 'twitter.com' -%}
+    {%- assign social_x = link -%}
+  {%- else -%}
+    {%- assign social_others = social_others | push: link -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- if social_github == '' and site.github.username -%}
+  {%- assign social_github = 'https://github.com/' | append: site.github.username -%}
+{%- endif -%}
+{%- if social_x == '' and site.twitter.username -%}
+  {%- assign social_x = 'https://x.com/' | append: site.twitter.username -%}
+{%- endif -%}
+
+{%- if social_email != '' %}
+<li><a href="mailto:{{ social_email }}"><span class="social-label">Email</span><span class="social-handle">{{ social_email }}</span></a></li>
+{%- endif -%}
+
+{%- assign social_list = '' | split: '' -%}
+{%- if social_github != '' -%}{%- assign social_list = social_list | push: social_github -%}{%- endif -%}
+{%- if social_linkedin != '' -%}{%- assign social_list = social_list | push: social_linkedin -%}{%- endif -%}
+{%- if social_x != '' -%}{%- assign social_list = social_list | push: social_x -%}{%- endif -%}
+{%- assign social_list = social_list | concat: social_others -%}
+
+{%- for link in social_list -%}
+  {%- assign social_handle = link | remove_first: 'https://' | remove_first: 'http://' | remove_first: 'www.' | append: '%%' | replace: '/%%', '' | remove: '%%' -%}
+  {%- if link contains 'github.com' -%}{%- assign social_label = 'GitHub' -%}
+  {%- elsif link contains 'linkedin.com' -%}{%- assign social_label = 'LinkedIn' -%}
+  {%- elsif link contains '//x.com' or link contains 'twitter.com' -%}{%- assign social_label = 'X' -%}
+  {%- else -%}{%- assign social_label = social_handle | split: '/' | first -%}
+  {%- endif %}
+<li><a href="{{ link | escape }}" target="_blank" rel="noopener noreferrer me"><span class="social-label">{{ social_label }}</span><span class="social-handle">{{ social_handle }}</span><span class="social-arrow" aria-hidden="true">↗</span></a></li>
+{%- endfor -%}

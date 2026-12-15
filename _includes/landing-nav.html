@@ -1,0 +1,28 @@
+{%- comment -%} Sticky top navigation. Section links only appear when the section is shown. {%- endcomment -%}
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="wordmark" href="{{ '/' | relative_url }}">{{ landing_name }}</a>
+
+    {%- unless theme_fixed %}
+    <button class="theme-toggle" type="button" aria-label="Switch colour theme">
+      <svg class="icon icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1Z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/></svg>
+      <svg class="icon icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.25" fill="none" stroke="currentColor" stroke-width="1.75"/><path d="M12 2.5v2.25M12 19.25v2.25M2.5 12h2.25M19.25 12h2.25M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg>
+    </button>
+    {%- endunless %}
+
+    <nav class="nav" aria-label="Primary">
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-menu">
+        <span class="visually-hidden">Menu</span>
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path class="bar bar-top" d="M3 7h18"/><path class="bar bar-bottom" d="M3 17h18"/></svg>
+      </button>
+      <ul id="primary-menu" class="nav-links">
+        {%- if show_work %}<li><a href="#work">Work</a></li>{% endif -%}
+        {%- if show_experience %}<li><a href="#experience">Experience</a></li>{% endif -%}
+        {%- if show_writing %}<li><a href="#writing">Writing</a></li>{% endif -%}
+        {%- if show_about %}<li><a href="#about">About</a></li>{% endif -%}
+        {%- if show_contact %}<li><a href="#contact">Contact</a></li>{% endif %}
+        <li><a class="nav-blog" href="{{ '/blog/' | relative_url }}">Blog</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>

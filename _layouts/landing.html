@@ -1,0 +1,159 @@
+<!doctype html>
+{%- comment -%}
+  Standalone layout for the landing page at /.
+  It does not extend Chirpy's `default` layout, so Chirpy's sidebar, CSS and JS
+  are not loaded here. Content comes from _data/profile.yml, _config.yml and
+  the latest posts. See the partials in _includes/landing-*.html.
+{%- endcomment -%}
+
+{%- assign profile = site.data.profile -%}
+{%- assign landing_name = profile.name | default: site.social.name | default: site.title -%}
+{%- assign landing_posts = site.posts | where_exp: 'post', 'post.hidden != true' -%}
+
+{%- comment -%} Which sections have content. Used by the sections and the nav. {%- endcomment -%}
+{%- assign show_work = false -%}
+{%- if profile.projects.size > 0 -%}{%- assign show_work = true -%}{%- endif -%}
+
+{%- assign show_experience = false -%}
+{%- if profile.experience.size > 0 -%}{%- assign show_experience = true -%}{%- endif -%}
+
+{%- assign show_writing = false -%}
+{%- if landing_posts.size > 0 -%}{%- assign show_writing = true -%}{%- endif -%}
+
+{%- assign about_bio = profile.about.bio | strip -%}
+{%- assign about_education = profile.about.education | strip -%}
+{%- assign show_about = false -%}
+{%- if about_bio != '' or about_education != '' -%}{%- assign show_about = true -%}{%- endif -%}
+{%- if profile.about.tools.size > 0 or profile.about.certifications.size > 0 -%}{%- assign show_about = true -%}{%- endif -%}
+
+{%- assign contact_blurb = profile.contact.blurb | strip -%}
+{%- assign contact_email = site.social.email | strip -%}
+{%- assign show_contact = false -%}
+{%- if contact_blurb != '' or contact_email != '' or site.social.links.size > 0 -%}{%- assign show_contact = true -%}{%- endif -%}
+
+{%- comment -%} Section numbers (01, 02, ...) for the sections that are shown. {%- endcomment -%}
+{%- assign landing_n = 0 -%}
+{%- if show_work -%}{%- assign landing_n = landing_n | plus: 1 -%}{%- assign num_work = landing_n -%}{%- endif -%}
+{%- if show_experience -%}{%- assign landing_n = landing_n | plus: 1 -%}{%- assign num_experience = landing_n -%}{%- endif -%}
+{%- if show_writing -%}{%- assign landing_n = landing_n | plus: 1 -%}{%- assign num_writing = landing_n -%}{%- endif -%}
+{%- if show_about -%}{%- assign landing_n = landing_n | plus: 1 -%}{%- assign num_about = landing_n -%}{%- endif -%}
+{%- if show_contact -%}{%- assign landing_n = landing_n | plus: 1 -%}{%- assign num_contact = landing_n -%}{%- endif -%}
+
+{%- assign theme_fixed = false -%}
+{%- if site.theme_mode == 'light' or site.theme_mode == 'dark' -%}{%- assign theme_fixed = true -%}{%- endif -%}
+
+<html lang="{{ page.lang | default: site.lang | default: 'en' }}"{% if theme_fixed %} data-mode="{{ site.theme_mode }}" data-theme-fixed{% endif %}>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <script>
+      /* Runs before first paint: mark JS as available and apply the saved theme.
+         Uses the same localStorage key ('theme') as Chirpy, so the choice carries over to the blog. */
+      (function () {
+        var root = document.documentElement;
+        root.classList.add('js');
+        if (root.hasAttribute('data-theme-fixed')) return;
+        try {
+          var saved = localStorage.getItem('theme');
+          if (saved === 'light' || saved === 'dark') root.setAttribute('data-mode', saved);
+        } catch (e) {}
+      })();
+    </script>
+
+    {% seo %}
+
+    <link rel="alternate" type="application/atom+xml" title="{{ site.title | escape }}" href="{{ '/feed.xml' | relative_url }}">
+    <link rel="icon" type="image/svg+xml" href="{{ '/assets/img/favicons/favicon.svg' | relative_url }}">
+    <link rel="icon" type="image/png" sizes="96x96" href="{{ '/assets/img/favicons/favicon-96x96.png' | relative_url }}">
+    <link rel="shortcut icon" href="{{ '/assets/img/favicons/favicon.ico' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/landing.css' | relative_url }}">
+
+    {%- assign ga_id = site.analytics.google.id | strip -%}
+    {%- if jekyll.environment == 'production' and ga_id != '' %}
+    <script async src="https://www.googletagmanager.com/gtag/js?id={{ ga_id }}"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', '{{ ga_id }}');
+    </script>
+    {%- endif %}
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    {% include landing-nav.html %}
+
+    <main id="main">
+      {% include landing-hero.html %}
+      {% include landing-section-work.html %}
+      {% include landing-section-experience.html %}
+      {% include landing-section-writing.html %}
+      {% include landing-section-about.html %}
+      {% include landing-section-contact.html %}
+    </main>
+
+    {% include landing-footer.html %}
+
+    <script>
+      (function () {
+        var root = document.documentElement;
+
+        /* Mobile menu */
+        var header = document.querySelector('.site-header');
+        var menuButton = document.querySelector('.nav-toggle');
+        var menu = document.getElementById('primary-menu');
+        if (header && menuButton && menu) {
+          var setOpen = function (open) {
+            menuButton.setAttribute('aria-expanded', open ? 'true' : 'false');
+            header.classList.toggle('is-open', open);
+          };
+          menuButton.addEventListener('click', function () {
+            setOpen(menuButton.getAttribute('aria-expanded') !== 'true');
+          });
+          menu.addEventListener('click', function (event) {
+            if (event.target.closest('a')) setOpen(false);
+          });
+          document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape' && header.classList.contains('is-open')) {
+              setOpen(false);
+              menuButton.focus();
+            }
+          });
+        }
+
+        /* Light/dark toggle. No saved value means "follow the system". */
+        var toggle = document.querySelector('.theme-toggle');
+        if (toggle) {
+          var media = window.matchMedia('(prefers-color-scheme: dark)');
+          var systemMode = function () { return media.matches ? 'dark' : 'light'; };
+          var currentMode = function () { return root.getAttribute('data-mode') || systemMode(); };
+          var updateLabel = function () {
+            toggle.setAttribute('aria-label', currentMode() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+          };
+          toggle.addEventListener('click', function () {
+            var next = currentMode() === 'dark' ? 'light' : 'dark';
+            var followSystem = next === systemMode();
+            if (followSystem) {
+              root.removeAttribute('data-mode');
+            } else {
+              root.setAttribute('data-mode', next);
+            }
+            try {
+              if (followSystem) {
+                localStorage.removeItem('theme');
+              } else {
+                localStorage.setItem('theme', next);
+              }
+            } catch (e) {}
+            updateLabel();
+          });
+          if (media.addEventListener) media.addEventListener('change', updateLabel);
+          updateLabel();
+        }
+      })();
+    </script>
+  </body>
+</html>

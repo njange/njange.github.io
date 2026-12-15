@@ -1,0 +1,52 @@
+{%- comment -%} 04 / About: bio, tools, education, certifications (empty parts are hidden). {%- endcomment -%}
+{%- if show_about -%}
+{%- assign about = profile.about -%}
+<section id="about" class="section section-alt section-about" aria-labelledby="about-title">
+  <div class="container">
+    {%- assign head_label = profile.sections.about.label | default: 'About' -%}
+    {%- assign head_title = profile.sections.about.title | default: 'About' -%}
+    {% include landing-section-head.html id="about" num=num_about label=head_label title=head_title %}
+
+    <div class="about-grid">
+      {%- if about_bio != '' %}
+      <div class="about-bio">
+        {{ about_bio | markdownify }}
+      </div>
+      {%- endif %}
+
+      {%- if about.tools.size > 0 or about_education != '' or about.certifications.size > 0 %}
+      <div class="about-details">
+        {%- if about.tools.size > 0 %}
+        <div class="about-block">
+          <h3 class="about-heading">Tools I use</h3>
+          <ul class="chips">
+            {%- for tool in about.tools %}
+            <li>{{ tool }}</li>
+            {%- endfor %}
+          </ul>
+        </div>
+        {%- endif %}
+
+        {%- if about_education != '' %}
+        <div class="about-block">
+          <h3 class="about-heading">Education</h3>
+          <p>{{ about_education }}</p>
+        </div>
+        {%- endif %}
+
+        {%- if about.certifications.size > 0 %}
+        <div class="about-block">
+          <h3 class="about-heading">Certifications</h3>
+          <ul class="about-list">
+            {%- for cert in about.certifications %}
+            <li>{{ cert }}</li>
+            {%- endfor %}
+          </ul>
+        </div>
+        {%- endif %}
+      </div>
+      {%- endif %}
+    </div>
+  </div>
+</section>
+{%- endif -%}

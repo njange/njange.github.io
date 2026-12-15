@@ -1,0 +1,22 @@
+{%- comment -%} Footer: name, tagline, social links, copyright, RSS. {%- endcomment -%}
+{%- assign footer_tagline = site.tagline | strip -%}
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-id">
+      <p class="footer-name">{{ landing_name }}</p>
+      {%- if footer_tagline != '' %}
+      <p class="footer-tagline">{{ footer_tagline }}</p>
+      {%- endif %}
+    </div>
+
+    <ul class="footer-links">
+      {%- include landing-social.html %}
+    </ul>
+
+    <p class="footer-meta">
+      <span>© {{ 'now' | date: '%Y' }} {{ landing_name }}</span>
+      <a href="{{ '/blog/' | relative_url }}">Blog</a>
+      <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+    </p>
+  </div>
+</footer>

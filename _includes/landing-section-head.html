@@ -1,0 +1,10 @@
+{%- comment -%}
+  Shared section heading: "01 / Label", the h2 and a rule.
+  Params: id (used for the h2 id), num (section number), label, title.
+{%- endcomment -%}
+{%- assign head_num = include.num | prepend: '0' | slice: -2, 2 -%}
+<div class="section-head">
+  <p class="eyebrow"><span class="eyebrow-num">{{ head_num }}</span> / {{ include.label }}</p>
+  <h2 id="{{ include.id }}-title" class="section-title">{{ include.title }}</h2>
+  <hr class="section-rule">
+</div>

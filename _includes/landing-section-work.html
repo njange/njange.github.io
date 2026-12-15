@@ -1,0 +1,65 @@
+{%- comment -%} 01 / Selected work: one entry per profile.projects item. {%- endcomment -%}
+{%- if show_work -%}
+<section id="work" class="section section-work" aria-labelledby="work-title">
+  <div class="container">
+    {%- assign head_label = profile.sections.work.label | default: 'Selected work' -%}
+    {%- assign head_title = profile.sections.work.title | default: 'Selected work' -%}
+    {% include landing-section-head.html id="work" num=num_work label=head_label title=head_title %}
+
+    <div class="projects">
+      {%- for project in profile.projects %}
+        {%- assign p_url = project.url | strip -%}
+        {%- assign p_repo = project.repo | strip -%}
+        {%- assign p_image = project.image | strip -%}
+        {%- assign p_summary = project.summary | strip -%}
+        {%- assign p_link = p_url -%}
+        {%- if p_link == '' -%}{%- assign p_link = p_repo -%}{%- endif %}
+      <article class="project{% if p_image != '' %} project--media{% endif %}">
+        {%- if p_image != '' %}
+        <figure class="project-media">
+          <img
+            src="{% if p_image contains '://' %}{{ p_image }}{% else %}{{ p_image | relative_url }}{% endif %}"
+            alt="{{ project.image_alt | default: project.title | escape }}"
+            loading="lazy" decoding="async">
+        </figure>
+        {%- endif %}
+
+        <div class="project-body">
+          <div class="project-head">
+            <h3 class="project-title">
+              {%- if p_link != '' -%}
+              <a href="{{ p_link | escape }}" target="_blank" rel="noopener noreferrer">{{ project.title }}</a>
+              {%- else -%}
+              {{ project.title }}
+              {%- endif -%}
+            </h3>
+            {%- if p_url != '' or p_repo != '' %}
+            <p class="project-links">
+              {%- if p_url != '' %}<a href="{{ p_url | escape }}" target="_blank" rel="noopener noreferrer">Live site<span aria-hidden="true"> ↗</span></a>{% endif -%}
+              {%- if p_repo != '' %}<a href="{{ p_repo | escape }}" target="_blank" rel="noopener noreferrer">Source<span aria-hidden="true"> ↗</span></a>{% endif -%}
+            </p>
+            {%- endif %}
+          </div>
+
+          {%- if p_summary != '' %}
+          <p class="project-summary">{{ p_summary }}</p>
+          {%- endif %}
+
+          {%- if project.highlights.size > 0 %}
+          <ul class="project-highlights">
+            {%- for item in project.highlights %}
+            <li>{{ item }}</li>
+            {%- endfor %}
+          </ul>
+          {%- endif %}
+
+          {%- if project.stack.size > 0 %}
+          <p class="project-stack"><span class="visually-hidden">Built with: </span>{{ project.stack | join: ' · ' }}</p>
+          {%- endif %}
+        </div>
+      </article>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+{%- endif -%}

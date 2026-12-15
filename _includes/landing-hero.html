@@ -1,0 +1,59 @@
+{%- comment -%} Hero: name, headline (the page's only h1), intro, actions, portrait. {%- endcomment -%}
+{%- assign hero_role = profile.role | strip -%}
+{%- assign hero_headline = profile.headline | strip -%}
+{%- if hero_headline == '' -%}{%- assign hero_headline = landing_name -%}{%- endif -%}
+{%- assign hero_emphasis = profile.headline_emphasis | strip -%}
+{%- assign hero_intro = profile.intro | strip -%}
+{%- assign hero_cv = profile.cv_url | strip -%}
+{%- assign hero_currently = profile.currently | strip -%}
+{%- assign hero_location = profile.location | strip -%}
+{%- assign hero_avatar = profile.avatar | strip -%}
+{%- if hero_avatar == '' -%}{%- assign hero_avatar = site.avatar | strip -%}{%- endif -%}
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="container hero-grid{% if hero_avatar == '' %} hero-grid--solo{% endif %}">
+    <div class="hero-text">
+      <p class="eyebrow">{{ landing_name }}{% if hero_role != '' %} · {{ hero_role }}{% endif %}</p>
+
+      <h1 id="hero-title" class="hero-title">
+        {{- hero_headline -}}
+        {%- if hero_emphasis != '' %} <em>{{ hero_emphasis }}</em>{% endif -%}
+      </h1>
+
+      {%- if hero_intro != '' %}
+      <p class="hero-intro">{{ hero_intro }}</p>
+      {%- endif %}
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="{{ '/blog/' | relative_url }}">Read the blog</a>
+        {%- if hero_cv != '' %}
+          {%- if hero_cv contains '://' %}
+        <a class="btn btn-secondary" href="{{ hero_cv | escape }}" target="_blank" rel="noopener noreferrer">View CV</a>
+          {%- else %}
+        <a class="btn btn-secondary" href="{{ hero_cv | relative_url }}">View CV</a>
+          {%- endif %}
+        {%- endif %}
+        {%- if show_work %}
+        <a class="text-link" href="#work">See selected work <span aria-hidden="true">↓</span></a>
+        {%- endif %}
+      </div>
+
+      {%- if hero_currently != '' or hero_location != '' %}
+      <p class="hero-status">
+        {%- if hero_currently != '' %}<span class="status-dot" aria-hidden="true"></span>Currently: {{ hero_currently }}{% endif -%}
+        {%- if hero_currently != '' and hero_location != '' %}<span class="status-sep" aria-hidden="true"> · </span>{% endif -%}
+        {%- if hero_location != '' %}{{ hero_location }}{% endif -%}
+      </p>
+      {%- endif %}
+    </div>
+
+    {%- if hero_avatar != '' %}
+    <figure class="hero-portrait">
+      <img
+        src="{% if hero_avatar contains '://' %}{{ hero_avatar }}{% else %}{{ hero_avatar | relative_url }}{% endif %}"
+        alt="Portrait of {{ landing_name | escape }}"
+        width="400" height="500" fetchpriority="high">
+    </figure>
+    {%- endif %}
+  </div>
+</section>
