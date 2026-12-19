@@ -512,6 +512,14 @@ section[id],
   font-family: var(--font-mono);
   font-size: 0.8125rem;
   color: var(--muted);
+
+  a {
+    color: var(--accent);
+
+    &:hover {
+      color: var(--accent-hover);
+    }
+  }
 }
 
 .status-dot {
@@ -531,7 +539,9 @@ section[id],
   max-width: 26rem;
   aspect-ratio: 4 / 5;
   overflow: hidden;
-  background: var(--bg-alt);
+  // The portrait is a cutout: let it sit on the page and fade out at the bottom.
+  -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent);
+  mask-image: linear-gradient(to bottom, #000 78%, transparent);
 
   @media (min-width: $bp-md) {
     justify-self: end;
@@ -581,30 +591,26 @@ section[id],
 
 .projects {
   display: grid;
-  gap: clamp(3rem, 2rem + 3vw, 5rem);
+  gap: 3rem;
+
+  @media (min-width: $bp-md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(2.5rem, 1.5rem + 2vw, 3.5rem) clamp(1.75rem, 1rem + 1.5vw, 2.5rem);
+  }
 }
 
 .project {
+  position: relative;
   display: grid;
-  gap: 1.75rem;
-
-  &--media {
-    @media (min-width: $bp-lg) {
-      grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
-      gap: 3.5rem;
-      align-items: start;
-
-      &:nth-child(even) .project-media {
-        order: 2;
-      }
-    }
-  }
+  gap: 1.25rem;
+  align-content: start;
 }
 
 .project-media {
   aspect-ratio: 16 / 10;
   overflow: hidden;
   background: var(--bg-alt);
+  border: 1px solid var(--rule);
 
   img {
     width: 100%;
@@ -632,17 +638,26 @@ section[id],
 
 .project-title {
   font-family: var(--font-serif);
-  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  font-size: 1.5rem;
   font-weight: 500;
-  line-height: 1.15;
+  line-height: 1.2;
   letter-spacing: -0.015em;
 
   a {
     text-decoration: none;
+
+    // The whole card, preview included, is clickable through the title link.
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+    }
   }
 }
 
 .project-links {
+  position: relative;
+  z-index: 1;
   display: flex;
   gap: 1.25rem;
   font-size: 0.9375rem;
@@ -660,7 +675,8 @@ section[id],
 }
 
 .project-summary {
-  margin-top: 1rem;
+  margin-top: 0.5rem;
+  color: var(--muted);
 }
 
 .project-highlights {

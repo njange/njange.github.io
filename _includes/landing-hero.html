@@ -6,6 +6,10 @@
 {%- assign hero_intro = profile.intro | strip -%}
 {%- assign hero_cv = profile.cv_url | strip -%}
 {%- assign hero_currently = profile.currently | strip -%}
+{%- if hero_currently != '' -%}
+  {%- assign hero_currently = hero_currently | markdownify | remove: '<p>' | remove: '</p>' | strip -%}
+  {%- assign hero_currently = hero_currently | replace: '<a href="http', '<a target="_blank" rel="noopener noreferrer" href="http' -%}
+{%- endif -%}
 {%- assign hero_location = profile.location | strip -%}
 {%- assign hero_avatar = profile.avatar | strip -%}
 {%- if hero_avatar == '' -%}{%- assign hero_avatar = site.avatar | strip -%}{%- endif -%}

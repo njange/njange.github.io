@@ -1,4 +1,4 @@
-{%- comment -%} 04 / About: bio, tools, education, certifications (empty parts are hidden). {%- endcomment -%}
+{%- comment -%} 04 / About: bio, tools, AI tools, education, certifications (empty parts are hidden). {%- endcomment -%}
 {%- if show_about -%}
 {%- assign about = profile.about -%}
 <section id="about" class="section section-alt section-about" aria-labelledby="about-title">
@@ -14,13 +14,24 @@
       </div>
       {%- endif %}
 
-      {%- if about.tools.size > 0 or about_education != '' or about.certifications.size > 0 %}
+      {%- if about.tools.size > 0 or about.ai_tools.size > 0 or about_education != '' or about.certifications.size > 0 %}
       <div class="about-details">
         {%- if about.tools.size > 0 %}
         <div class="about-block">
           <h3 class="about-heading">Tools I use</h3>
           <ul class="chips">
             {%- for tool in about.tools %}
+            <li>{{ tool }}</li>
+            {%- endfor %}
+          </ul>
+        </div>
+        {%- endif %}
+
+        {%- if about.ai_tools.size > 0 %}
+        <div class="about-block">
+          <h3 class="about-heading">AI engineering</h3>
+          <ul class="chips">
+            {%- for tool in about.ai_tools %}
             <li>{{ tool }}</li>
             {%- endfor %}
           </ul>

@@ -16,10 +16,11 @@ timezone: Africa/Nairobi
 
 title: Njange # the main title
 
-tagline: "Software engineer · Nairobi" # TODO: it will display as the subtitle
+tagline: "Software & AI engineer · Nairobi" # it will display as the subtitle
 
 description: >- # used by seo meta and the atom feed
-  TODO: one or two sentences about who you are and what you write about.
+  James Njange is a software and AI engineer in Nairobi who builds intelligent business
+  solutions and writes about backend engineering, databases and lessons from production.
 
 # Fill in the protocol & hostname for your site.
 # E.g. 'https://username.github.io', note that it does not end with a '/'.

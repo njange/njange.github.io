@@ -14,13 +14,13 @@
         {%- assign p_summary = project.summary | strip -%}
         {%- assign p_link = p_url -%}
         {%- if p_link == '' -%}{%- assign p_link = p_repo -%}{%- endif %}
-      <article class="project{% if p_image != '' %} project--media{% endif %}">
+      <article class="project">
         {%- if p_image != '' %}
         <figure class="project-media">
           <img
             src="{% if p_image contains '://' %}{{ p_image }}{% else %}{{ p_image | relative_url }}{% endif %}"
             alt="{{ project.image_alt | default: project.title | escape }}"
-            loading="lazy" decoding="async">
+            width="1200" height="750" loading="lazy" decoding="async">
         </figure>
         {%- endif %}
 

@@ -9,21 +9,21 @@
 # content is dropped (along with its link in the top navigation).
 
 name: James Njange
-role: "TODO: e.g. Backend Engineer · Systems & Databases"
+role: "Software & AI Engineer · Backend & DevOps"
 location: Nairobi, Kenya
-headline: "TODO: one bold line about what I do"
-headline_emphasis: "TODO: short italic last line"
-intro: "TODO: 2–3 sentence intro."
+headline: "I build intelligent business solutions"
+headline_emphasis: "that convert and grow revenue."
+intro: "I'm a backend and AI engineer based in Nairobi. I build online stores, business websites and products like Centi, with extra care for the parts that have to hold up when real customers arrive all at once."
 
 # Portrait shown in the hero. Leave empty to use `avatar` from _config.yml.
-# TODO: add an image (e.g. /assets/img/profile.webp) and put its path here.
-avatar: ""
+avatar: /assets/img/profile.webp
 
 # Optional link to your CV (a PDF under /assets/ or an external URL).
 # The "View CV" button is hidden while this is empty.
 cv_url: ""
 
-currently: "TODO: current role @ company"
+# Markdown links are allowed here.
+currently: "Building [Centi](https://centi.co.ke/)"
 
 # Section labels and headings. Edit freely; the numbers (01, 02, ...) are added
 # automatically, in order, for the sections that are shown.
@@ -44,28 +44,95 @@ sections:
     label: Contact
     title: Get in touch
 
+# Each project is a preview card: a screenshot (16:10, e.g. 1200x750) linking to
+# the live site, with a short description. Optional: repo, highlights, stack.
 projects:
-  - title: "TODO Project"
-    url: ""      # live link, e.g. "https://example.com" (optional)
-    repo: ""     # e.g. "https://github.com/njange/project" (optional)
-    image: ""    # e.g. /assets/img/projects/project.png (optional)
-    image_alt: "" # describes the image; defaults to the project title
-    summary: "TODO one-paragraph description"
-    highlights: ["TODO point", "TODO point"]
-    stack: [Go, PostgreSQL, Docker]
+  - title: "Centi"
+    url: "https://centi.co.ke/"
+    image: /assets/img/projects/centi.webp
+    image_alt: "Home page of Centi"
+    summary: "Live school-bus tracking and pickup alerts for Nairobi parents and schools."
+
+  - title: "Roberts Collections"
+    url: "https://robertscollections.co.ke/"
+    image: /assets/img/projects/roberts-collections.webp
+    image_alt: "Home page of Roberts Collections"
+    summary: "Online watch store in Nairobi with delivery across Kenya and a watch repair service."
+
+  - title: "Prime Watches"
+    url: "https://primewatches.co.ke/"
+    image: /assets/img/projects/prime-watches.webp
+    image_alt: "Home page of Prime Watches"
+    summary: "Online watch store with WhatsApp ordering and pay on delivery."
+
+  - title: "Mosi Naturals"
+    url: "https://mosinaturals.com/"
+    image: /assets/img/projects/mosi-naturals.webp
+    image_alt: "Home page of Mosi Naturals"
+    summary: "Online store for a Kenyan natural skin and hair care brand."
+
+  - title: "Githuo & Company Advocates"
+    url: "https://githuolaw.co.ke/"
+    image: /assets/img/projects/githuo-law.webp
+    image_alt: "Home page of Githuo & Company Advocates"
+    summary: "Website for a property and immigration law firm in Malindi, in English and Italian."
+
+  - title: "Nairika Labs Services"
+    url: "https://nairika.co.ke/"
+    image: /assets/img/projects/nairika-labs.webp
+    image_alt: "Home page of Nairika Labs Services"
+    summary: "Website for a studio building software, websites and cloud solutions."
 
 experience:
-  - dates: "2025 — Present"
-    company: "TODO Company"
-    role: "TODO Role"
-    summary: "TODO one sentence"
-    bullets: ["TODO", "TODO"]
+  - dates: "Aug 2026 — Nov 2026"
+    company: "Hackhouse Africa"
+    role: "Founder in Residency"
+    summary: "Completed the 12-week Hackhouse Residency, building Centi, which gives Nairobi parents and schools live school-bus updates."
+    bullets: []
+
+  - dates: "Jun 2024 — Nov 2025"
+    company: "Socian Inc"
+    role: "Back End Developer · Contract"
+    summary: "Architected and built the complete backend for Socian's applications."
+    bullets:
+      - "Deployed the backend to AWS with Docker and Terraform"
+      - "Implemented security best practices and automated deployment pipelines"
+      - "Worked with cross-functional teams to gather requirements and improve performance"
+
+  - dates: "May 2025 — Aug 2025"
+    company: "Ministry of Information, Communications and The Digital Economy"
+    role: "Information Technology Support · Internship"
+    summary: "Provided Level 1 IT support and helped run servers and networks."
+    bullets:
+      - "Managed server operations and networking tasks"
+      - "Ran cybersecurity awareness training for staff"
+      - "Supported printers and office networking"
+
+  - dates: "Aug 2024 — Nov 2024"
+    company: "Revolutionize Engineering"
+    role: "Software Engineer Intern"
+    summary: "Worked on backend development in an agile team."
+    bullets:
+      - "Conducted code reviews to maintain code quality and performance"
+      - "Worked with marketing and frontend teams to improve developer operations and user experience"
 
 about:
-  bio: "TODO short bio" # Markdown is allowed; separate paragraphs with a blank line
-  tools: [Python, Go, PostgreSQL, Linux, Docker]
-  education: "TODO"
-  certifications: [] # optional, e.g. ["AWS Certified Developer — 2024"]
+  # Markdown is allowed; separate paragraphs with a blank line.
+  bio: |
+    I mostly build things with Python (FastAPI), Java (Spring Boot), TypeScript and JavaScript (Next.js), and Postgres.
+
+    I'm also an AI engineer. I build AI agents with the OpenAI Agents SDK, CrewAI, LangGraph, AutoGen and MCP, test them with AI evals, and use Claude in my daily workflow.
+
+    I'm particularly fond of the unglamorous corners of software: transactions, concurrency, and the stuff that works perfectly on my machine and falls apart the moment two users show up at once.
+
+    When something breaks in production, I figure out why and then write about it on the blog. Away from the stack traces, I'm usually reading about databases or playing Cities: Skylines II for fun.
+  tools: [Python, FastAPI, Java, Spring Boot, TypeScript, JavaScript, Next.js, PostgreSQL, Docker, Kubernetes, Terraform, AWS, Linux]
+  ai_tools: [OpenAI Agents SDK, CrewAI, LangGraph, AutoGen, MCP, AI evals, Claude] # shown under "AI engineering"; optional
+  education: "Bachelor's degree in Mathematics and Computer Science, Kenyatta University (2022 — 2026)"
+  certifications:
+    - "Kubernetes and Cloud Native Associate, The Linux Foundation (2025)"
+    - "AI Career Essentials, ALX Africa (2024)"
+    - "AWS re/Start Graduate, Amazon Web Services (2023)"
 
 contact:
-  blurb: "TODO: one line inviting people to reach out"
+  blurb: "Have a project in mind? Say hi. I'm friendlier than my commit messages suggest."
