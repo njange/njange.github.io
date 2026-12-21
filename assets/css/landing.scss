@@ -26,6 +26,8 @@ $content-max: 1100px;
   --accent-soft: #dbe8e1;
   --icon-moon: block;
   --icon-sun: none;
+  --logo-light: block;
+  --logo-dark: none;
   color-scheme: light;
 }
 
@@ -42,6 +44,8 @@ $content-max: 1100px;
   --accent-soft: #1d3a2d;
   --icon-moon: none;
   --icon-sun: block;
+  --logo-light: none;
+  --logo-dark: block;
   color-scheme: dark;
 }
 
@@ -979,6 +983,58 @@ section[id],
   font-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
   line-height: 1.2;
   letter-spacing: -0.015em;
+}
+
+// "Buy me a soda" button. The logo is BuyMeSoda's own, in its light and dark
+// versions, so it keeps its colours and swaps with the theme.
+.support {
+  margin-top: 2.5rem;
+}
+
+.support-blurb {
+  max-width: 26rem;
+  color: var(--muted);
+}
+
+.support-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: 1rem;
+  padding: 0.75rem 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  text-decoration: none;
+
+  &:hover {
+    border-color: var(--text);
+
+    .support-arrow {
+      transform: translate(3px, -3px);
+    }
+  }
+
+  &:active {
+    transform: translateY(1px);
+  }
+}
+
+.support-logo {
+  width: auto;
+  height: 3rem;
+
+  &--light {
+    display: var(--logo-light);
+  }
+
+  &--dark {
+    display: var(--logo-dark);
+  }
+}
+
+.support-arrow {
+  color: var(--accent);
+  transition: transform 0.2s var(--ease);
 }
 
 .contact-links {

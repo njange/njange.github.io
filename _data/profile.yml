@@ -136,3 +136,8 @@ about:
 
 contact:
   blurb: "Have a project in mind? Say hi. I'm friendlier than my commit messages suggest."
+
+# "Buy me a soda" button, shown in the Contact section. Leave url empty to hide it.
+support:
+  url: "https://buymesoda.com/cRGGeoSAQfbLux4NsWLhAW6bLpq1"
+  blurb: "Found something here useful? You can buy me a soda with M-Pesa."
