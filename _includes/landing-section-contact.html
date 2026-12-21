@@ -6,7 +6,6 @@
     {%- assign head_title = profile.sections.contact.title | default: 'Contact' -%}
     {% include landing-section-head.html id="contact" num=num_contact label=head_label title=head_title %}
 
-    {%- assign support_url = profile.support.url | strip -%}
     {%- assign support_blurb = profile.support.blurb | strip %}
 
     <div class="contact-grid">
@@ -20,12 +19,7 @@
           {%- if support_blurb != '' %}
           <p class="support-blurb">{{ support_blurb }}</p>
           {%- endif %}
-          <a class="support-link" href="{{ support_url | escape }}" target="_blank" rel="noopener noreferrer">
-            <span class="visually-hidden">Buy me a soda on BuyMeSoda</span>
-            <img class="support-logo support-logo--light" src="{{ '/assets/img/support/buymesoda-light.webp' | relative_url }}" alt="" width="468" height="144" loading="lazy">
-            <img class="support-logo support-logo--dark" src="{{ '/assets/img/support/buymesoda-dark.webp' | relative_url }}" alt="" width="468" height="144" loading="lazy">
-            <span class="support-arrow" aria-hidden="true">↗</span>
-          </a>
+          {% include landing-support-link.html %}
         </div>
         {%- endif %}
       </div>

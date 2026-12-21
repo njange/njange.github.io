@@ -40,6 +40,9 @@
         {%- if show_work %}
         <a class="text-link" href="#work">See selected work <span aria-hidden="true">↓</span></a>
         {%- endif %}
+        {%- if support_url != '' %}
+        {% include landing-support-link.html compact=true %}
+        {%- endif %}
       </div>
 
       {%- if hero_currently != '' or hero_location != '' %}

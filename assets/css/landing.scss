@@ -993,6 +993,7 @@ section[id],
 
 .support-blurb {
   max-width: 26rem;
+  margin-bottom: 1rem;
   color: var(--muted);
 }
 
@@ -1000,7 +1001,6 @@ section[id],
   display: inline-flex;
   align-items: center;
   gap: 1.25rem;
-  margin-top: 1rem;
   padding: 0.75rem 1.25rem;
   background: var(--surface);
   border: 1px solid var(--rule);
@@ -1017,11 +1017,23 @@ section[id],
   &:active {
     transform: translateY(1px);
   }
+
+  // Hero: same height as the .btn next to it.
+  &--compact {
+    gap: 0.75rem;
+    height: 2.875rem;
+    padding-block: 0;
+    padding-inline: 1rem;
+  }
 }
 
 .support-logo {
   width: auto;
   height: 3rem;
+
+  .support-link--compact & {
+    height: 2rem;
+  }
 
   &--light {
     display: var(--logo-light);

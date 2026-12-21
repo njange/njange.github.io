@@ -1,0 +1,10 @@
+{%- comment -%}
+  "Buy me a soda" button, linking to support.url in _data/profile.yml.
+  Used in the hero (include.compact=true) and the Contact section.
+{%- endcomment -%}
+<a class="support-link{% if include.compact %} support-link--compact{% endif %}" href="{{ support_url | escape }}" target="_blank" rel="noopener noreferrer">
+  <span class="visually-hidden">Buy me a soda on BuyMeSoda</span>
+  <img class="support-logo support-logo--light" src="{{ '/assets/img/support/buymesoda-light.webp' | relative_url }}" alt="" width="468" height="144" loading="lazy">
+  <img class="support-logo support-logo--dark" src="{{ '/assets/img/support/buymesoda-dark.webp' | relative_url }}" alt="" width="468" height="144" loading="lazy">
+  <span class="support-arrow" aria-hidden="true">↗</span>
+</a>

@@ -26,6 +26,8 @@
 {%- if about_bio != '' or about_education != '' -%}{%- assign show_about = true -%}{%- endif -%}
 {%- if profile.about.tools.size > 0 or profile.about.ai_tools.size > 0 or profile.about.certifications.size > 0 -%}{%- assign show_about = true -%}{%- endif -%}
 
+{%- assign support_url = profile.support.url | strip -%}
+
 {%- assign contact_blurb = profile.contact.blurb | strip -%}
 {%- assign contact_email = site.social.email | strip -%}
 {%- assign show_contact = false -%}
